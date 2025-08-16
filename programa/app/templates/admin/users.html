@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Usuarios</h3>
+</div>
+<div class="row">
+  <div class="col-md-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Crear usuario</h5>
+        <form method="post">
+          {{ form.csrf_token }}
+          <div class="mb-2">{{ form.email.label(class="form-label") }} {{ form.email(class="form-control") }}</div>
+          <div class="mb-2">{{ form.password.label(class="form-label") }} {{ form.password(class="form-control") }}</div>
+          <div class="mb-2">{{ form.tokens.label(class="form-label") }} {{ form.tokens(class="form-control") }}</div>
+          {{ form.submit(class="btn btn-success") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Listado</h5>
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Email</th><th>Tokens</th><th>Activo</th><th>Acciones</th></tr></thead>
+          <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.email }} {% if u.is_admin %}<span class="badge text-bg-primary">admin</span>{% endif %}</td>
+              <td>
+                <form method="post" action="{{ url_for('admin.adjust_tokens', user_id=u.id) }}" class="d-flex gap-2">
+                  {{ csrf_token() }}
+                  <input type="number" name="tokens" class="form-control form-control-sm" min="0" value="{{ u.tokens }}">
+                  <button class="btn btn-sm btn-outline-primary">Guardar</button>
+                </form>
+              </td>
+              <td>
+                <form method="post" action="{{ url_for('admin.toggle_active', user_id=u.id) }}">
+                  {{ csrf_token() }}
+                  <button class="btn btn-sm {{ 'btn-success' if u.is_active else 'btn-outline-secondary' }}">{{ 'Activo' if u.is_active else 'Bloqueado' }}</button>
+                </form>
+              </td>
+              <td>
+                <!-- future: reset password, delete, etc. -->
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

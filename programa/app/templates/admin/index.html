@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Panel de administración</h3>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card text-bg-light shadow-sm">
+      <div class="card-body">
+        <div class="fw-bold">Usuarios</div>
+        <div class="display-6">{{ users_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-light shadow-sm">
+      <div class="card-body">
+        <div class="fw-bold">Intentos</div>
+        <div class="display-6">{{ attempts_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-light shadow-sm">
+      <div class="card-body">
+        <div class="fw-bold">Aprobados</div>
+        <div class="display-6 text-success">{{ approved }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-light shadow-sm">
+      <div class="card-body">
+        <div class="fw-bold">Denegados</div>
+        <div class="display-6 text-danger">{{ denied }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
